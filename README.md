@@ -146,6 +146,15 @@ Get-FileHash -Algorithm SHA256 -LiteralPath <path>
 - Avoid random APKs/profiles from Telegram. Chillet's Laboratory and Temporary Root were removed; they are not needed for this route.
 - Raw evidence is in [`evidence/`](evidence/README.md); never publish your device serial, account identifiers, or unrelated personal files when sharing this folder.
 
+## Repository
+
+This folder is a local git repository (`main` branch) mirrored to a private
+GitHub repository:
+<https://github.com/JayrajsinhB/cph2695-coloros17-temp-root>.
+Change its visibility in GitHub repository settings if you want to share it
+publicly. APKs are intentionally git-ignored; the local folder is the complete
+backup.
+
 ## Privacy note
 
 The device serial number and any account identifiers have been replaced with

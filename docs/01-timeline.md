@@ -76,7 +76,9 @@ Full log: [`evidence/sesame-run-20261223-203415.log`](../evidence/sesame-run-202
 - **Documentation:** the installed ReSukiSU APK was pulled from the phone and
   archived at `resukisu/ReSukiSU_v4.2.0-rc3_35171-arm64-v8a-release.apk`
   (SHA-256 verified against the installed `base.apk`); the run log was copied to
-  `evidence/`; this documentation set and local git repository were prepared.
+  `evidence/`; this documentation set was written, committed to a local git
+  repository, and pushed to a private GitHub repository
+  (`JayrajsinhB/cph2695-coloros17-temp-root`).
 
 No reboot, factory reset, data wipe, bootloader change, or other system
 modification was performed during the rooting session.
