@@ -1,0 +1,83 @@
+# Current-state verification — 2026-12-23 20:56 IST
+
+Captured over ADB on the same boot as the timer run (no reboot since root was obtained).
+Commands are shown with the device serial omitted; connect with `adb -s <serial> shell ...`.
+
+## Identity / build / boot
+
+```text
+$ adb shell 'cat /proc/sys/kernel/random/boot_id; uname -r; getprop ro.build.display.id'
+754ede6e-8229-485a-8046-a42f19f6acd4
+6.18.21-android17-5-o-g4db87b1471c8-4k
+CPH2695_17.0.0.100(EX01)
+
+$ adb shell 'getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.build.fingerprint'
+17
+37
+OPPO/CPH2695IN/OP5EBBL1:17/CP2A.260605.016/V.R4T2.16b1425_1004428_ffefaa:user/release-keys
+
+$ adb shell 'getprop ro.boot.flash.locked; getprop ro.boot.verifiedbootstate'
+1
+green
+```
+
+## Root
+
+```text
+$ adb shell "su -c 'id; getenforce; cat /proc/self/attr/current'"
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+Enforcing
+u:r:ksu:s0
+
+$ adb shell su -v
+4.2.0-rc3:KernelSU
+```
+
+## Installed packages (relevant)
+
+```text
+$ adb shell 'pm list packages | grep -E "sesame|resukisu|shizuku|temproot|timerroot"'
+package:com.resukisu.resukisu
+package:com.sesame.app
+package:moe.shizuku.privileged.api
+```
+
+`build.bytes.temproot` (Temporary Root) and `com.kpgc.timerroot` (Chillet's Laboratory)
+are no longer installed.
+
+## Running helpers
+
+```text
+$ adb shell 'ps -A | grep -E "shizuku|timer"'
+shell        19425     1   ... shizuku_server
+shell         8912     1   ... timer
+```
+
+- `shizuku_server` (PID 19425) is Shizuku running as shell UID 2000.
+- `timer` (PID 8912) is the parked helper from the timer run, expected to stay until reboot.
+  Do not kill it or start another timer attempt on this boot.
+
+## Battery / screen / settings at capture
+
+```text
+$ adb shell 'dumpsys battery | grep -E "level|status|powered"'
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  status: 2
+  level: 45
+
+$ adb shell 'settings get global stay_on_while_plugged_in; settings get global adb_enabled'
+15
+1
+```
+
+`stay_on_while_plugged_in=15` covers AC/USB/wireless charging; USB debugging is enabled.
+
+## App versions
+
+```text
+ReSukiSU manager  com.resukisu.resukisu            versionName=v4.2.0-rc3 (35171)
+Sesame            com.sesame.app                   versionName=1.2 (1158)
+Shizuku           moe.shizuku.privileged.api       versionName=13.6.0.r1086.2650830c
+```

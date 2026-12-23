@@ -1,0 +1,179 @@
+[boot] id=754ede6e-8229-485a-8046-a42f19f6acd4 start=1798038255302
+[A+1ms] <k> Sesame 1.2+1158 build 2026-12-19 22:24:40
+[A+1ms] <k> run log: ghostlock-timer-20261223-203415.log (retained on the device; export it from the log screen)
+[A+2ms] <k> debug dump dir: /data/user/0/com.sesame.app/files/runs/20261223-203415
+[A+3ms] <k> screen interactive=true
+[A+4ms] <k> app cgroup=4:freezer:/;3:cpuset:/top-app;2:cpu:/top-app;1:blkio:/;0::/apps/uid_10040/pid_32254
+[A+98ms] <s> timer document 2789B sha256=a2959279935adc170832b3fb8f6759167d9942e2ee706e0b20a0ab27eabd6dcc mode=fake
+[A+100ms] <k> handoff=ksu state=feasible reason=available (1 candidate)
+[A+101ms] <k> handoff=magisk state=infeasible reason=not installed
+[A+101ms] <s> checking Shizuku status
+[A+102ms] <s> status=READY
+[A+103ms] <s> ping=true
+[A+103ms] <s> uid=2000
+[A+103ms] <s> version=13
+[A+103ms] <s> serviceVersion=13
+[A+103ms] <s> patch=5
+[A+104ms] <s> preV11=false
+[A+104ms] <s> perm=0
+[A+104ms] <s> selinux=u:r:shell:s0
+[A+104ms] <s> pkg=13.6.0.r1086.2650830c
+[A+105ms] <b> binding UserService
+[A+1608ms] <b> Shizuku UserService connected
+[A+1639ms] <e> cpu.online=0-7
+[A+1641ms] <e> cpu.possible=0-7
+[A+1642ms] <e> cpu.present=0-7
+[A+1694ms] <e> cpu0=online=1 cur_freq=2000000 max_freq=2000000
+[A+1706ms] <e> cpu0.core_ctl=consider_RT=? consider_VIP=? core_ctl_boost=? cpu_active_loading_thres=? cpu_busy_down_thres=? cpu_busy_up_thres=? cpu_nr_task_thres=? cpu_overheat_up_thres=? cpu_rt_nr_task_thres=? enable=? freq_min_thres=? global_state=? max_cpus=6 min_cpus=6 not_preferred=? offline_throttle_ms=? power_calc_bypass=? soft_force_pause_busy_thres=? thermal_up_thres=? up_thres=?
+[A+1709ms] <e> cpu1=online=1 cur_freq=1700000 max_freq=2000000
+[A+1717ms] <e> cpu2=online=1 cur_freq=1500000 max_freq=2000000
+[A+1719ms] <e> cpu3=online=1 cur_freq=1500000 max_freq=2000000
+[A+1720ms] <e> cpu4=online=1 cur_freq=1350000 max_freq=2000000
+[A+1723ms] <e> cpu5=online=1 cur_freq=1350000 max_freq=2000000
+[A+1724ms] <e> cpu6=online=1 cur_freq=2400000 max_freq=2400000
+[A+1725ms] <e> cpu6.core_ctl=consider_RT=? consider_VIP=? core_ctl_boost=? cpu_active_loading_thres=? cpu_busy_down_thres=? cpu_busy_up_thres=? cpu_nr_task_thres=? cpu_overheat_up_thres=? cpu_rt_nr_task_thres=? enable=? freq_min_thres=? global_state=? max_cpus=2 min_cpus=2 not_preferred=? offline_throttle_ms=? power_calc_bypass=? soft_force_pause_busy_thres=? thermal_up_thres=? up_thres=?
+[A+1727ms] <e> cpu7=online=1 cur_freq=2400000 max_freq=2400000
+[A+1728ms] <e> self.cpus_allowed=0-7
+[A+1729ms] <e> self.cgroup=4:freezer:/;3:cpuset:/;2:cpu:/;1:blkio:/;0::/system/uid_0/pid_1535
+[A+1730ms] <e> loadavg=20.96 23.00 21.26 6/6634 8910
+[A+1731ms] <e> psi.cpu=unreadable
+[A+1732ms] <e> mtk.ppm=unreadable
+[A+1735ms] <s> Shizuku ready: uid=2000 Seccomp=0
+[A+1736ms] <s> timer: /data/local/tmp/ghostlock-app/timer mode=fake document=2789B
+[A+1770ms] <s> ksud selected: com.resukisu.resukisu /data/app/~~rQgEYqENQD7YGaCmfpC32A==/com.resukisu.resukisu-eO92cgMJnu1MdJSSCuCroQ==/lib/arm64/libksud.so kmi=android17-6.18
+[A+1772ms] <b> starting timer: /data/local/tmp/ghostlock-app/timer --profile /data/local/tmp/ghostlock-app/timer-profile.json --handoff-targets /data/local/tmp/ghostlock-app/timer-targets.txt --vr-tag-clear auto fake
+[A+1886ms] [+] holder: oom_score_adj=-1000 session=detached
+[A+1893ms] [+] trigger killable
+[A+1895ms] [+] trace layout gfp@0x18/8, node@0xe0
+[A+1896ms] [+] profile /data/local/tmp/ghostlock-app/timer-profile.json (fake constants present)
+[A+1899ms] [+] cred layout: security@128 sid@4 blob@16
+[A+1901ms] [+] build 6.18.21-android17-5-o-g4db87b1471c8-4k
+[A+1903ms] [+] selinux write: pointer at selinux_state (enforce@0 init@1)
+[A+2295ms] [layout] cpu0 allowed freq=2000000 cls=S0 probes=16 refusals=0 ctl=0/0/0/0/0/0 samples=2 changed=0
+[A+2303ms] [layout] cpu1 allowed freq=2000000 cls=S0 probes=16 refusals=0 ctl=0/0/0/0/0/0 samples=2 changed=0
+[A+2304ms] [layout] cpu2 allowed freq=2000000 cls=S0 probes=16 refusals=0 ctl=0/0/0/0/0/0 samples=2 changed=0
+[A+2305ms] [layout] cpu3 allowed freq=2000000 cls=S0 probes=16 refusals=0 ctl=0/0/0/0/0/0 samples=2 changed=0
+[A+2307ms] [layout] cpu4 allowed freq=2000000 cls=S0 probes=16 refusals=0 ctl=0/0/0/0/0/0 samples=2 changed=0
+[A+2309ms] [layout] cpu5 allowed freq=2000000 cls=S0 probes=16 refusals=0 ctl=0/0/0/0/0/0 samples=2 changed=0
+[A+2310ms] [layout] cpu6 allowed freq=2400000 cls=S0 probes=16 refusals=0 ctl=0/0/0/0/0/0 samples=2 changed=0
+[A+2312ms] [layout] cpu7 allowed freq=2400000 cls=S0 probes=16 refusals=0 ctl=0/0/0/0/0/0 samples=2 changed=0
+[A+2314ms] [cpu] startup victim=6(2400000) log=7(2400000) (verified 8)
+[A+2316ms] [+] pid=8912 cpu=6 (victim)
+[A+2317ms] [trace] buffer_size_kb=2051
+[A+2402ms] [ids] page_alloc=320 page_free=318 pairs=1038 votes=11/988 source=pairing strong=999
+[A+2406ms] [ids] id files unreadable (alloc=0 free=0); keeping pairing
+[A+2407ms] [base] made=512 slab_recs=512 pfns=24 best=0xffffff7fc0000000 count=495
+[A+2505ms] [+] trigger killable
+[A+2513ms] [+] trace layout gfp@0x18/8, node@0xe0
+[A+2515ms] [+] profile /data/local/tmp/ghostlock-app/timer-profile.json (fake constants present)
+[A+2516ms] [+] cred layout: security@128 sid@4 blob@16
+[A+2518ms] [+] build 6.18.21-android17-5-o-g4db87b1471c8-4k
+[A+2520ms] [+] selinux write: pointer at selinux_state (enforce@0 init@1)
+[A+2611ms] [cred] attempt=0 child=8917 R=0 hello=1 ecpu=0 recs=0 task=0xffffff8072102900 task_recs=1 failed
+[A+2622ms] [+] trigger killable
+[A+2623ms] [+] trace layout gfp@0x18/8, node@0xe0
+[A+2625ms] [+] profile /data/local/tmp/ghostlock-app/timer-profile.json (fake constants present)
+[A+2626ms] [+] cred layout: security@128 sid@4 blob@16
+[A+2627ms] [+] build 6.18.21-android17-5-o-g4db87b1471c8-4k
+[A+2628ms] [+] selinux write: pointer at selinux_state (enforce@0 init@1)
+[A+2718ms] [cred] attempt=1 child=8918 R=0xffffff810fd30c00 site_low=0x133190 recs=1 task=0xffffff8073de0000 task_recs=1 ecpu=0
+[A+2819ms] [wake] child spinning on cpu=0
+[A+2825ms] [+] child=8918 cred=0xffffff810fd30c00 target=0xffffff810fd30c08
+[A+2826ms] [+] vr.ko tag clear: mode=auto recommended=0 effective=0 kernel_major=6 probe=0 reason=auto-no-module
+[A+2827ms] [+] stage fake_cred target=0xffffff8073de0908 mode=fake attempt=1
+[A+2828ms] [+] arm: h1
+[A+2829ms] [cpu] layout victim=6(2400000) log=7(2400000) lockers=1,2,3 gate=0 crash=-1 wake=0 spray=0,1,2,3,4,5,6,7
+[A+2830ms] [+] vma range: 2000 VMAs (7 MB)
+[A+2831ms] [+] spray schedule: after-zombie+free-event (pre=2000 post=10000) main_on_victim=0 gate=1 idle=0 leader_away=1 kill_dump=0
+[A+2832ms] [+] ordered release: on (two holds) (B=2000us exit_files=13000)
+[A+3530ms] [cpu] gate landed cpu0
+[A+3536ms] [+] plant1 base=0xffffff7fc0000000 slabs=196 pfns=195 recs=4096 kept=4096
+[A+3538ms] [+] plant1 fake cred off=0xce0 blob=0x1f00 sec=0xffffff808f8a7f00
+[A+3539ms] [slab] pre-exec active=8904 total=8904
+[A+3541ms] [+] plant1 V=0xffffff808f8a6c00 A=0xffffff808f8a6ce0 pfn=0xcf8a6 slab=0xcf8a6 slide=0x2e8a400000 recs=4096 slab_own=21/21 base=0xffffff7fc0000000
+[A+4035ms] [cpu] observer landed cpu4
+[A+4044ms] [+] plant1 target=8920 etid=8938 zombie code=2 status=9
+[A+4047ms] [stage] plant1 zombie stage=4 err=0 timeout=0 hold=161477us vmas=60000 t1=0 t2=15429 t3=161787 t4=177073 t5=-1 cf=-1 cx=-1 kill=357541 kd=180468 kz=140328 krc=0 kerr=0 h1=338545 h2a=338553 h2q=-1 h2e=490876 h2h=152322 d=177339 run=338638 gone=357327 ed=359639 serr=0 ord=1 files=13000 un=1 us(rel) arm=h1 dph=pre krsn=killed wq=- mv=0
+[A+4048ms] [holds] plant1 zombie tid_gone=357541 kg=0 L0=-1/-1/0 held=0 gap=-1 L1=-1/-1/0 held=0 gap=-1 L2=-1/-1/0 held=0 gap=-1
+[A+4049ms] [obs] plant1 zombie n=989 gap=5658us first=32193 last=359565 pre R/S/D/Z/0/x=470/0/511/0/0/0 post R/S/D/Z/0/x=7/0/1/0/0/0 firstD=177339 lastD=338292 postD=359565 post2D=-1 cpu=12/0 tr=R@32193,D@177339,R@338603,D@359565 wpre=do_exit wpost=do_exit wpost2=-
+[A+4050ms] [+] plant1 go->zombie 339 ms
+[A+4051ms] [+] schedule: phase2 on the free event (id=318)
+[A+4052ms] [tax] spray tids 8939,8940,8941,8942,8943,8944,8945,8946
+[A+4053ms] [+] plant1 free_seen=0 burst hit=1 foreign=0 after 14ms
+[A+4053ms] [trace] cumulative cpus 6/7: dropped=0/0 overrun=0/0
+[A+4054ms] [tax] HIT frag: pfn=0xcf8a6 pid=8945 gfp=0x5428c0
+[A+4055ms] [+] plant1 reaped status=0x9
+[A+4056ms] [stage] plant1 reap stage=4 err=0 timeout=0 hold=161477us vmas=60000 t1=0 t2=15429 t3=161787 t4=177073 t5=-1 cf=-1 cx=-1 kill=357541 kd=180468 kz=161432 krc=0 kerr=0 h1=338545 h2a=338553 h2q=-1 h2e=490876 h2h=152322 d=177339 run=338638 gone=357327 ed=359639 serr=0 ord=1 files=13000 un=1 us(rel) arm=h1 dph=pre krsn=killed wq=- mv=0
+[A+4056ms] [holds] plant1 reap tid_gone=357541 kg=0 L0=-1/-1/0 held=0 gap=-1 L1=-1/-1/0 held=0 gap=-1 L2=-1/-1/0 held=0 gap=-1
+[A+4057ms] [+] plant1 write mode=fake target=0xffffff8073de0908
+[A+4058ms] [+] fake cred A=0xffffff808f8a6ce0 selinux_state=0xffffffef0cdd8658
+[A+4059ms] [+] selinux ptr write state=0xffffffef0cdd8658 target=0xffffffef0cdd8658 enforce@0 init@1
+[A+4060ms] [+] stage selinux_ptr target=0xffffffef0cdd8658 mode=ptr attempt=1
+[A+4061ms] [cpu] layout victim=6(2400000) log=7(2400000) lockers=1,2,3 gate=0 crash=-1 wake=0 spray=0,1,2,3,4,5,6,7
+[A+4061ms] [+] vma range: 2000 VMAs (7 MB)
+[A+4062ms] [+] spray schedule: after-zombie+free-event (pre=2000 post=10000) main_on_victim=0 gate=1 idle=0 leader_away=1 kill_dump=0
+[A+4063ms] [+] ordered release: on (two holds) (B=2000us exit_files=13000)
+[A+4752ms] [cpu] gate landed cpu0
+[A+4758ms] [+] plant1 base=0xffffff7fc0000000 slabs=196 pfns=185 recs=4096 kept=4096
+[A+4759ms] [+] plant1 selinux ptr value=0xffffff80b3724100 page=0xffffff80b3724000 px=0x100
+[A+4761ms] [slab] pre-exec active=8904 total=8904
+[A+4762ms] [+] plant1 V=0xffffff80b3725500 A=0xffffff80b37255e0 pfn=0xf3725 slab=0xf3724 slide=0x2e8a400000 recs=4096 slab_own=21/21 base=0xffffff7fc0000000
+[A+5258ms] [cpu] observer landed cpu4
+[A+5265ms] [+] plant1 target=8948 etid=8955 zombie code=2 status=9
+[A+5267ms] [stage] plant1 zombie stage=4 err=0 timeout=0 hold=163185us vmas=60000 t1=0 t2=11289 t3=128348 t4=145629 t5=-1 cf=-1 cx=-1 kill=327010 kd=181380 kz=171597 krc=0 kerr=0 h1=308540 h2a=308549 h2q=-1 h2e=459407 h2h=150857 d=145991 run=308668 gone=327446 ed=329393 serr=0 ord=1 files=13000 un=1 us(rel) arm=h1 dph=pre krsn=killed wq=- mv=0
+[A+5268ms] [holds] plant1 zombie tid_gone=327010 kg=0 L0=-1/-1/0 held=0 gap=-1 L1=-1/-1/0 held=0 gap=-1 L2=-1/-1/0 held=0 gap=-1
+[A+5269ms] [obs] plant1 zombie n=870 gap=7028us first=19844 last=329282 pre R/S/D/Z/0/x=419/0/445/0/0/0 post R/S/D/Z/0/x=5/0/1/0/0/0 firstD=145991 lastD=308322 postD=329282 post2D=-1 cpu=13/0 tr=R@19844,D@145991,R@308634,D@329282 wpre=do_exit wpost=do_exit wpost2=-
+[A+5271ms] [+] plant1 go->zombie 372 ms
+[A+5272ms] [+] schedule: phase2 on the free event (id=318)
+[A+5273ms] [tax] spray tids 8956,8957,8958,8959,8960,8961,8962,8963
+[A+5274ms] [+] plant1 free_seen=0 burst hit=1 foreign=0 after 10ms
+[A+5275ms] [trace] cumulative cpus 6/7: dropped=0/0 overrun=0/0
+[A+5276ms] [tax] HIT frag: pfn=0xf3724 pid=8958 gfp=0x5428c0
+[A+5277ms] [+] plant1 reaped status=0x9
+[A+5277ms] [stage] plant1 reap stage=4 err=0 timeout=0 hold=163185us vmas=60000 t1=0 t2=11289 t3=128348 t4=145629 t5=-1 cf=-1 cx=-1 kill=327010 kd=181380 kz=186658 krc=0 kerr=0 h1=308540 h2a=308549 h2q=-1 h2e=459407 h2h=150857 d=145991 run=308668 gone=327446 ed=329393 serr=0 ord=1 files=13000 un=1 us(rel) arm=h1 dph=pre krsn=killed wq=- mv=0
+[A+5278ms] [holds] plant1 reap tid_gone=327010 kg=0 L0=-1/-1/0 held=0 gap=-1 L1=-1/-1/0 held=0 gap=-1 L2=-1/-1/0 held=0 gap=-1
+[A+5279ms] [+] plant1 write mode=ptr target=0xffffffef0cdd8658
+[A+5280ms] [ksu] selinux enforce=0
+[A+5280ms] [+] sig_enforce target absent; skipping W1s
+[A+5287ms] [ksu] panic_on_warn=0
+[A+5288ms] [+] stage fake_uid target=0xffffff808f8a6ce8 mode=zero attempt=1
+[A+5288ms] [cpu] layout victim=6(2400000) log=7(2400000) lockers=1,2,3 gate=0 crash=-1 wake=0 spray=0,1,2,3,4,5,6,7
+[A+5289ms] [+] vma range: 2000 VMAs (7 MB)
+[A+5289ms] [+] spray schedule: after-zombie+free-event (pre=2000 post=10000) main_on_victim=0 gate=1 idle=0 leader_away=1 kill_dump=0
+[A+5290ms] [+] ordered release: on (two holds) (B=2000us exit_files=13000)
+[A+5873ms] [cpu] gate landed cpu0
+[A+5877ms] [+] plant1 base=0xffffff7fc0000000 slabs=196 pfns=190 recs=4096 kept=4096
+[A+5878ms] [slab] pre-exec active=9009 total=9009
+[A+5880ms] [+] plant1 V=0xffffff805cab1e00 A=0xffffff805cab1ee0 pfn=0x9cab1 slab=0x9cab0 slide=0x2e8a400000 recs=4096 slab_own=21/21 base=0xffffff7fc0000000
+[A+6378ms] [cpu] observer landed cpu4
+[A+6383ms] [+] plant1 target=8966 etid=8975 zombie code=2 status=9
+[A+6385ms] [stage] plant1 zombie stage=4 err=0 timeout=0 hold=165942us vmas=60000 t1=0 t2=15997 t3=144926 t4=160848 t5=-1 cf=-1 cx=-1 kill=346628 kd=185780 kz=175789 krc=0 kerr=0 h1=326783 h2a=326792 h2q=-1 h2e=483525 h2h=156732 d=161111 run=326828 gone=346337 ed=348966 serr=0 ord=1 files=13000 un=1 us(rel) arm=h1 dph=pre krsn=killed wq=- mv=0
+[A+6388ms] [holds] plant1 zombie tid_gone=346628 kg=0 L0=-1/-1/0 held=0 gap=-1 L1=-1/-1/0 held=0 gap=-1 L2=-1/-1/0 held=0 gap=-1
+[A+6390ms] [obs] plant1 zombie n=839 gap=8357us first=42846 last=348897 pre R/S/D/Z/0/x=389/0/441/0/0/0 post R/S/D/Z/0/x=8/0/1/0/0/0 firstD=161111 lastD=326482 postD=348897 post2D=-1 cpu=10/1 tr=R@42846,D@161111,R@326794,D@348897 wpre=do_exit wpost=do_exit wpost2=-
+[A+6392ms] [+] plant1 go->zombie 382 ms
+[A+6394ms] [+] schedule: phase2 on the free event (id=318)
+[A+6396ms] [tax] spray tids 8976,8977,8978,8979,8980,8981,8982,8983
+[A+6398ms] [+] plant1 free_seen=1 burst hit=1 foreign=0 after 29ms
+[A+6400ms] [trace] cumulative cpus 6/7: dropped=0/0 overrun=0/0
+[A+6401ms] [tax] HIT frag: pfn=0x9cab0 pid=8979 gfp=0x5428c0
+[A+6402ms] [+] plant1 reaped status=0x9
+[A+6403ms] [stage] plant1 reap stage=4 err=0 timeout=0 hold=165942us vmas=60000 t1=0 t2=15997 t3=144926 t4=160848 t5=-1 cf=-1 cx=-1 kill=346628 kd=185780 kz=214667 krc=0 kerr=0 h1=326783 h2a=326792 h2q=-1 h2e=483525 h2h=156732 d=161111 run=326828 gone=346337 ed=348966 serr=0 ord=1 files=13000 un=1 us(rel) arm=h1 dph=pre krsn=killed wq=- mv=0
+[A+6404ms] [holds] plant1 reap tid_gone=346628 kg=0 L0=-1/-1/0 held=0 gap=-1 L1=-1/-1/0 held=0 gap=-1 L2=-1/-1/0 held=0 gap=-1
+[A+6405ms] [+] plant1 write mode=zero target=0xffffff808f8a6ce8
+[A+6407ms] [child] verify round=0 uid=0 euid=0
+[A+6408ms] [fake] child uid=0 euid=0; forking worker
+[A+6409ms] [+] child verify round=0 uid=0 euid=0
+[A+6410ms] [+] cred writes done, child released
+[A+6411ms] [+] child context=u:r:shell:s0
+[A+6598ms] [stage] worker uid=0 euid=0 ctx=u:r:kernel:s0
+[A+7305ms] [stage] selinux repair attempt=1 rc=0 enforce=0 checkreqprot=0
+[A+8819ms] [*] sgpatch: present=oplus_secure_guard_new armed=1 kmi=android17-6.18 asset=/data/local/tmp/ghostlock-app/sgpatch/sgpatch-android17-6.18.ko rc=0 readback=sgpatch: oplus_root_check_succ_upload at ffffffef0ed17720 patched (readback=d503245f d2800000 d65f03c0);sgpatch: report_security_event at ffffffef0ed15c60 patched (readback=d503245f d2800000 d65f03c0);sgpatch: 5 handler(s) patched;
+[A+12250ms] [+] KernelSU module loaded
+[A+12347ms] handoff-attempt idx=1 kind=ksu package=com.resukisu.resukisu rc=0 ready=1
+[A+12349ms] handoff-target=ksu idx=1 package=com.resukisu.resukisu
+[A+12351ms] HANDOFF-SUMMARY handoff=ok target=ksu idx=1
+[A+12453ms] [+] child exit status=0x8000
+[A+12460ms] [+] stage: worker exited with code 0; stage output after the restore was denied by SELinux
+[A+12462ms] [+] stage tail: enforce=1
+[A+12463ms] [+] done; fake cred page held by this process until reboot (expected)
+[A+12546ms] <b> timer verdict=0 (success; the parked helper holds the fake cred page until reboot (expected))

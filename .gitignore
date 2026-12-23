@@ -1,0 +1,8 @@
+# Local-only binaries and caches (kept next to this checkout, not in git)
+# APK download links and SHA-256 checksums are recorded in README.md and SHA256SUMS.txt
+*.apk
+*.png
+*.jpg
+*.jpeg
+.DS_Store
+Thumbs.db
