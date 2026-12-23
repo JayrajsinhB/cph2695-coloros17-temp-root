@@ -15,6 +15,11 @@ This repository is an unofficial record of one device + one build. Kernel
 profile offsets are **kernel-release-specific** — do not reuse them on another
 build or kernel.
 
+> **Restarted the phone and want root again?** Follow the one-page quick card:
+> [`RE-ROOT-AFTER-RESTART.md`](RE-ROOT-AFTER-RESTART.md). Root is gone after a
+> reboot; Shizuku must be started again, then do **one** Sesame Run on the new
+> boot.
+
 ---
 
 ## Device as tested
@@ -36,7 +41,8 @@ build or kernel.
 
 ## Quick re-root after a reboot
 
-Detailed steps and commands: [`docs/04-re-rooting.md`](docs/04-re-rooting.md).
+**One-page quick card:** [`RE-ROOT-AFTER-RESTART.md`](RE-ROOT-AFTER-RESTART.md)  
+Detailed steps and commands: [`docs/04-re-rooting.md`](docs/04-re-rooting.md)
 
 1. Keep the phone awake and unlocked; connect USB; USB debugging stays on.
 2. Start Shizuku again (Developer options → **Disable system optimization**
@@ -62,6 +68,7 @@ any retry**. Never start a second timer attempt on the same boot.
 
 | Document | Contents |
 |---|---|
+| [`RE-ROOT-AFTER-RESTART.md`](RE-ROOT-AFTER-RESTART.md) | **One-page quick card** for getting root again after any restart |
 | [`docs/01-timeline.md`](docs/01-timeline.md) | Chronological timeline: update, Shizuku fix, root run, follow-up and cleanup |
 | [`docs/02-shizuku-coloros17.md`](docs/02-shizuku-coloros17.md) | ColorOS 17 Shizuku fix ("Disable system optimization"), v13.6.0 start command, Sesame permission |
 | [`docs/03-temp-root-run.md`](docs/03-temp-root-run.md) | Full step-by-step root procedure that was actually performed, with commands and UI steps |
@@ -80,6 +87,7 @@ any retry**. Never start a second timer attempt on the same boot.
 ```
 coloros17-root-prep/
 ├── README.md                 ← you are here
+├── RE-ROOT-AFTER-RESTART.md  ← one-page re-root quick card
 ├── READY-CHECKLIST.md        ← initial prep record + quick reference
 ├── SHA256SUMS.txt            ← checksums for every artifact
 ├── docs/                     ← full documentation (01 … 08)

@@ -3,6 +3,7 @@
 Updated: 2026-12-23 20:35 IST. Update installed and temporary root obtained on the first Sesame timer attempt.
 Keep this file as the record + the re-root procedure for after the next reboot.
 Full documentation, raw run evidence and checksums: [`README.md`](README.md) and [`docs/`](docs/).
+One-page quick card for after a restart: [`RE-ROOT-AFTER-RESTART.md`](RE-ROOT-AFTER-RESTART.md).
 
 ## Current status (verified 2026-12-23)
 
