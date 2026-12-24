@@ -156,12 +156,11 @@ Get-FileHash -Algorithm SHA256 -LiteralPath <path>
 
 ## Repository
 
-This folder is a local git repository (`main` branch) mirrored to a private
+This folder is a local git repository (`main` branch) published as a public
 GitHub repository:
 <https://github.com/JayrajsinhB/cph2695-coloros17-temp-root>.
-Change its visibility in GitHub repository settings if you want to share it
-publicly. APKs are intentionally git-ignored; the local folder is the complete
-backup.
+Everyone with the link can read the documentation and evidence. APKs are
+intentionally git-ignored; the local folder is the complete backup.
 
 ## Privacy note
 

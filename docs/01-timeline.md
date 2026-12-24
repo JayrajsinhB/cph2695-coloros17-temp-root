@@ -73,11 +73,12 @@ Full log: [`evidence/sesame-run-20261223-203415.log`](../evidence/sesame-run-202
 - **~20:54–20:56:** final state check on the same boot: root still active, boot ID
   unchanged, `timer` helper PID 8912 still parked, battery 45% and USB-powered.
   Output in [`evidence/current-state-2026-12-23.txt`](../evidence/current-state-2026-12-23.txt).
-- **Documentation:** the installed ReSukiSU APK was pulled from the phone and
-  archived at `resukisu/ReSukiSU_v4.2.0-rc3_35171-arm64-v8a-release.apk`
-  (SHA-256 verified against the installed `base.apk`); the run log was copied to
-  `evidence/`; this documentation set was written, committed to a local git
-  repository, and pushed to a private GitHub repository
+- **Documentation (2026-12-23, published 2026-12-24):** the installed ReSukiSU
+  APK was pulled from the phone and archived at
+  `resukisu/ReSukiSU_v4.2.0-rc3_35171-arm64-v8a-release.apk` (SHA-256 verified
+  against the installed `base.apk`); the run log was copied to `evidence/`; this
+  documentation set was written, committed to a local git repository, and
+  pushed to a public GitHub repository
   (`JayrajsinhB/cph2695-coloros17-temp-root`).
 
 No reboot, factory reset, data wipe, bootloader change, or other system
