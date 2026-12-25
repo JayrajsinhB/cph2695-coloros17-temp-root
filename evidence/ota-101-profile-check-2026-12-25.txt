@@ -1,0 +1,137 @@
+# Pending ColorOS 17 OTA profile check (2026-12-25)
+
+This is a text record of the offline profile check for the pending OTA; it is
+not a raw device dump. No OTA was installed and no exploit was run during this
+check.
+
+## Phone state at check time
+
+- Still on `CPH2695_17.0.0.100(EX01)`, Android 17, security patch `2026-10-01`.
+- Running kernel: `6.18.21-android17-5-o-g4db87b1471c8-4k`,
+  `#1 SMP PREEMPT Thu Oct 29 15:58:09 UTC 2026`.
+- Temporary root still active; bootloader still locked.
+- Pending update offered by the phone: `CPH2695_17.0.0.101(EX01)` (1.16 GB
+  shown in Software update).
+
+## Full OTA used for the target images
+
+Metadata from Oxygen Updater API (device ID `214`, full method ID `2`):
+
+```text
+version_number      CPH2695_17.0.0.101(EX01)
+ota_version_number  CPH2695_11.H.70_3700_202612071910
+download_size       6,680,219,136 bytes
+md5sum              cbcd6cd765c65341a0051b9ab0336878
+zip file name       6551b86787da4250aacde371c7ab322e.zip
+security patch      2026-12-01 (December 2026)
+```
+
+The signed download URL is intentionally omitted; it is short-lived.
+
+Images extracted from the OTA's `payload.bin`:
+
+| Image | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `boot.img` | 67,108,864 | `5fb031e3695cad04749554a5696ec7ede9441a699751ba09ead25082ef4f0bdb` |
+| `vendor_boot.img` | 67,108,864 | `807e5a8a55b19c87249060a19424361143072cc55c3b34b0ecf2e46e218b5c24` |
+| `dtbo.img` | 2,723,840 | `f5938d0a81a5519d2b17778f145b62810967fa14462cda78d3ac9ebfae4bb426` |
+
+The Dec 4 kernel banner confirms the OTA carries the target build:
+
+```text
+Linux version 6.18.21-android17-5-o-g4db87b1471c8-4k (kleaf@build-host) ... #1 SMP PREEMPT Fri Dec  4 10:51:26 UTC 2026
+```
+
+The installed Oct 29 boot image (`boot_a`, read only) was also extracted for
+comparison. Both boot images contain a 43,461,120-byte raw arm64 Image:
+
+| Kernel image | SHA-256 |
+|---|---|
+| Installed `17.0.0.100` boot | `9a6fd7ff1639cfad8064bd2a1b4344747dcc3f42b55000b370eff9b2900a6944` |
+| Pending `17.0.0.101` boot | `fb7a1199d4000d6b40b0bb3b240d486db0faa1c3065cd088951168fc4dd6aa57` |
+
+`cmp -l` counted 1,452,856 differing bytes between the two raw kernel images.
+The pending kernel binary really did change; it is not merely a timestamp or
+build-number bump.
+
+## Profile generation
+
+Tool: Sesame `r13-rc5` extractor (`libextract.so` from
+`Sesame-r13-rc5-arm64-debug.apk`, release tag `diting-5.10-r13-rc5`, APK SHA-256
+`8bdd4c6dd95faa022d4b67e56c61a00a741c4c5be72cd0c47f84568969f5bc73`).
+
+It was run via ADB as the unprivileged `shell` user, so it could not read the
+running kernel's `/proc/kallsyms` or perform root-based measurements of the
+currently running Oct 29 kernel. The embedded kallsyms table was recovered from
+the new target image itself.
+
+```text
+libextract.so boot.img --vendor-boot vendor_boot.img --dtbo dtbo.img \
+  --device OP5EBBL1 --soc-family mtk --format conf --out new-101.conf \
+  --work-dir work --no-root-probe --lang en
+```
+
+Key output from the generation log:
+
+```text
+info: vendor_boot; kernel_phys_load=0x40000000
+info: vendor_boot DTB /memory; kernel_phys_offset=0x40000000
+info: kallsyms layout 6.4+ recovered (158652 symbols)
+info: timer: task_alloc_size: dynamic task_struct: sizeof 4736 + android_arch_task_struct_size=512 -> 5248 (boot command line)
+info: timer: sched_proxy_exec=0 found in vendor_boot dtb /chosen/bootargs (sched_proxy_exec=0)
+warning: kernel already fixed the vulnerability: remove_waiter()@0x1309860 passes waiter->task as the PI walk's top_task (rt_mutex_adjust_prio_chain@0x1309f8c); the forged-waiter chain is cut (rtmutex UAF fix variant present)
+warning: 6.18.21-android17-5-o-g4db87b1471c8-4k is unverified; no family-derived geometry will be emitted
+info: the native route is patched; emitting ghostlock = null (devices = null; not runnable natively)
+info: pipeline timer feasible: CVE-2026-98260: timer cleanup runs after the fallible exec steps and the pid_task()==NULL path skips timerqueue_del
+```
+
+The two warnings are expected for this timer-only kernel: the GhostLock native
+route is already patched, so `ghostlock` is `null` and only the timer pipeline
+is emitted.
+
+## Result
+
+The newly generated profile is 2,629 bytes and byte-for-byte identical to the
+tracked `sesame/cph2695-17.0.0.101-timer-5248-sb16.conf`:
+
+```text
+generated profile SHA-256: 11212a60b1f3b96ea4c93b35ad63970a50570793ec42b70da6382ea90d9e878f
+tracked profile SHA-256:   11212a60b1f3b96ea4c93b35ad63970a50570793ec42b70da6382ea90d9e878f
+differing bytes: 0
+```
+
+That includes the release string, `ghostlock = null`, and every symbol, struct,
+and timer field. The tracked profile is therefore already the profile emitted
+for the Dec 4 `17.0.0.101(EX01)` kernel, with no edits needed.
+
+Verification with the rc5 extractor's profile validator:
+
+```text
+libextract.so --verify-profile new-101.conf --format json --soc-family mtk
+```
+
+```json
+{
+  "valid": true,
+  "errors": [],
+  "pipeline_order": [
+    "timer"
+  ],
+  "requires_w1": false,
+  "timer_supported": true
+}
+```
+
+Exit code `0`.
+
+## Limits of this check
+
+- The target kernel was checked offline by regenerating its profile and
+  validating the document. It was **not** booted and no timer attempt was made
+  on `17.0.0.101`; the OTA remains uninstalled.
+- The layout-derived profile fields are identical, but the kernel binary itself
+  changed (see the image hashes and byte count above), so the first timer run
+  after installing the OTA should still be treated as a first run on a new
+  build: one attempt on that fresh boot, with a reboot before any retry.
+- Physical test images, the full OTA, and the temporary tool bundle are not
+  stored in this repository; signed download URLs are never committed.

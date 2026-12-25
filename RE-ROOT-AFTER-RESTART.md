@@ -27,7 +27,11 @@ Troubleshooting: [`docs/08-troubleshooting.md`](docs/08-troubleshooting.md)
 - [ ] USB debugging still enabled; PC has `adb`.
 - [ ] Do a quick kernel check. **If an OTA changed the kernel release, stop** —
       the current profile is only valid for
-      `6.18.21-android17-5-o-g4db87b1471c8-4k`.
+      `6.18.21-android17-5-o-g4db87b1471c8-4k`. (The pending
+      `CPH2695_17.0.0.101(EX01)` OTA keeps that release and its Dec 4 kernel
+      was checked on 2026-12-25: the profile regenerated from its full OTA is
+      byte-identical to the tracked one. See
+      [`docs/06-profile-generation.md`](docs/06-profile-generation.md).)
 
 ```powershell
 adb devices
@@ -35,7 +39,8 @@ adb -s <serial> shell "cat /proc/sys/kernel/random/boot_id; uname -r; getprop ro
 ```
 
 Replace `<serial>` with the serial shown by `adb devices`. Expected kernel:
-`6.18.21-android17-5-o-g4db87b1471c8-4k`; build `CPH2695_17.0.0.100(EX01)`.
+`6.18.21-android17-5-o-g4db87b1471c8-4k`; build `CPH2695_17.0.0.100(EX01)`
+before the pending OTA, or `CPH2695_17.0.0.101(EX01)` after it.
 On this fresh boot `su` will fail / be missing and ReSukiSU will not be active
 yet — that is normal.
 
