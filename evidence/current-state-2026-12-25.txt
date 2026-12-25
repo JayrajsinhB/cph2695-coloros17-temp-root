@@ -1,0 +1,84 @@
+# Current-state verification — 2026-12-25 20:32 IST
+
+Captured over ADB after installing `CPH2695_17.0.0.101(EX01)` and completing
+the single Sesame timer run (`20261225-202246`) on that boot. The boot ID
+matches the run log and did not change during the run. Commands are shown with
+the device serial omitted; connect with `adb -s <serial> shell ...`.
+
+## Identity / build / boot
+
+```text
+$ adb shell 'getprop ro.build.display.id; getprop ro.build.version.ota; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.build.version.security_patch; getprop ro.build.fingerprint'
+CPH2695_17.0.0.101(EX01)
+CPH2695_11.H.70_3700_202612071910
+17
+37
+2026-12-01
+OPPO/CPH2695IN/OP5EBBL1:17/CP2A.260605.016/V.R4T2.48bb2b4-2156a8b-215691c:user/release-keys
+
+$ adb shell 'cat /proc/sys/kernel/random/boot_id; uname -r; uname -v'
+058a428f-3eb3-48da-8e5c-973b37b51637
+6.18.21-android17-5-o-g4db87b1471c8-4k
+#1 SMP PREEMPT Fri Dec  4 10:51:26 UTC 2026
+
+$ adb shell 'getprop ro.boot.flash.locked; getprop ro.boot.verifiedbootstate'
+1
+green
+```
+
+## Root
+
+```text
+$ adb shell "su -c 'id; getenforce; cat /proc/self/attr/current'"
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+Enforcing
+u:r:ksu:s0
+
+$ adb shell su -v
+4.2.0-rc3:KernelSU
+```
+
+## Installed packages (relevant)
+
+```text
+$ adb shell 'pm list packages | grep -E "com.sesame.app|moe.shizuku.privileged.api|com.resukisu.resukisu"'
+package:com.resukisu.resukisu
+package:com.sesame.app
+package:moe.shizuku.privileged.api
+```
+
+## Imported profile
+
+```text
+$ adb shell "su -c 'sha256sum /data/user/0/com.sesame.app/files/profiles/imported_profile.conf'"
+11212a60b1f3b96ea4c93b35ad63970a50570793ec42b70da6382ea90d9e878f  /data/user/0/com.sesame.app/files/profiles/imported_profile.conf
+```
+
+This matches the tracked `sesame/cph2695-17.0.0.101-timer-5248-sb16.conf` and
+the profile regenerated from the `17.0.0.101` OTA's Dec 4 kernel.
+
+## Battery / settings at capture
+
+```text
+$ adb shell 'dumpsys battery | grep -E "AC powered|USB powered|Wireless powered|status:|level:"'
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  status: 2
+  level: 41
+
+$ adb shell 'settings get global stay_on_while_plugged_in; settings get global adb_enabled'
+15
+1
+```
+
+`status: 2` is charging; `stay_on_while_plugged_in=15` covers AC/USB/wireless
+charging; USB debugging is enabled.
+
+## App versions
+
+```text
+ReSukiSU manager  com.resukisu.resukisu            versionCode=35171  versionName=v4.2.0-rc3
+Sesame            com.sesame.app                   versionCode=1158   versionName=1.2
+Shizuku           moe.shizuku.privileged.api       versionCode=1086   versionName=13.6.0.r1086.2650830c
+```

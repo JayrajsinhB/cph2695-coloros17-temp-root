@@ -83,3 +83,23 @@ Full log: [`evidence/sesame-run-20261223-203415.log`](../evidence/sesame-run-202
 
 No reboot, factory reset, data wipe, bootloader change, or other system
 modification was performed during the rooting session.
+
+## 2026-12-25 — OTA to `17.0.0.101` and runtime verification
+
+| Time (IST) | Event |
+|---|---|
+| earlier | Phone was still rooted on `CPH2695_17.0.0.100(EX01)` while offering `CPH2695_17.0.0.101(EX01)`. The full OTA's `boot.img` (Dec 4 kernel banner), `vendor_boot.img` and `dtbo.img` were checked offline; Sesame `r13-rc5` regenerated the tracked profile **byte-for-byte identically** and its validator returned `valid: true`, timer-only. Record: [`evidence/ota-101-profile-check-2026-12-25.txt`](../evidence/ota-101-profile-check-2026-12-25.txt). At that point the OTA was not installed. |
+| evening | User installed the `CPH2695_17.0.0.101(EX01)` OTA. Phone rebooted to build `17.0.0.101(EX01)`, OTA version `CPH2695_11.H.70_3700_202612071910`, security patch `2026-12-01`, Dec 4 kernel banner and the same `uname -r` release. Boot ID became `058a428f-3eb3-48da-8e5c-973b37b51637`; bootloader remained locked (`1`/`green`); temporary root was lost as expected. |
+| before 20:22 | Shizuku restarted over USB using `libshizuku.so` (`shizuku_server` PID 10882). Sesame showed **Supported / Profile ready / External · timer (via Shizuku)**; Run settings showed **Run via Shizuku** checked and **Shizuku ready**. |
+| **20:22:46** | **One** Run tapped on the fresh boot (run directory `20261225-202246`). Screen awake/unlocked, USB powered. |
+| **~20:23:02** | Run finished after ~15.6 s: `timer verdict=0`, `result: timer route completed`, `exit code=0`, **Root active**; log shows `[+] KernelSU module loaded`, `HANDOFF-SUMMARY handoff=ok target=ksu idx=1`, `[+] stage tail: enforce=1`; `sgpatch` patched 5 handlers. |
+| after the run | PC verification on the **same boot ID** (no reboot): `uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0`, SELinux `Enforcing`, `u:r:ksu:s0`, `su -v` → `4.2.0-rc3:KernelSU`; bootloader `ro.boot.flash.locked=1`, verified boot `green`; ReSukiSU manager **Working · LKM · Jailbreak mode** with SELinux Enforcing. |
+| **20:32:38** | Final state capture: build `17.0.0.101(EX01)`, Dec 4 kernel, root still active on boot ID `058a428f-…`, imported profile SHA-256 matched tracked `.conf`, battery 41% USB charging, `stay_on_while_plugged_in=15`. Output: [`evidence/current-state-2026-12-25.txt`](../evidence/current-state-2026-12-25.txt). |
+
+The run log and metadata are saved as
+[`evidence/sesame-run-20261225-202246.log`](../evidence/sesame-run-20261225-202246.log)
+and
+[`evidence/sesame-run-20261225-202246.meta`](../evidence/sesame-run-20261225-202246.meta).
+This confirmed at runtime that the tracked profile also works on the Dec 4
+`17.0.0.101` kernel. No bootloader change, factory reset, data wipe, or extra
+apps were involved; one timer attempt was used on the new boot.

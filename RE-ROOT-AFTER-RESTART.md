@@ -2,6 +2,8 @@
 
 Temporary root is **lost every time the phone restarts**. Getting it back means
 starting Shizuku again and doing **one** fresh Sesame timer run on the new boot.
+This worked on `17.0.0.100` (2026-12-23) and again on `17.0.0.101` after the
+2026-12-25 OTA, both on the first attempt.
 
 Detailed runbook: [`docs/04-re-rooting.md`](docs/04-re-rooting.md)  
 Troubleshooting: [`docs/08-troubleshooting.md`](docs/08-troubleshooting.md)
@@ -27,11 +29,14 @@ Troubleshooting: [`docs/08-troubleshooting.md`](docs/08-troubleshooting.md)
 - [ ] USB debugging still enabled; PC has `adb`.
 - [ ] Do a quick kernel check. **If an OTA changed the kernel release, stop** —
       the current profile is only valid for
-      `6.18.21-android17-5-o-g4db87b1471c8-4k`. (The pending
-      `CPH2695_17.0.0.101(EX01)` OTA keeps that release and its Dec 4 kernel
-      was checked on 2026-12-25: the profile regenerated from its full OTA is
-      byte-identical to the tracked one. See
-      [`docs/06-profile-generation.md`](docs/06-profile-generation.md).)
+      `6.18.21-android17-5-o-g4db87b1471c8-4k`. That release covers both tested
+      builds, `17.0.0.100` and `17.0.0.101`; after the 2026-12-25 OTA to
+      `CPH2695_17.0.0.101(EX01)`, the profile regenerated from the Dec 4 kernel
+      was byte-identical and succeeded on the first timer attempt (see
+      [`docs/06-profile-generation.md`](docs/06-profile-generation.md),
+      [`docs/05-verification-evidence.md`](docs/05-verification-evidence.md)).
+      If a future OTA changes `uname -r`, stop; even if it stays the same,
+      re-check the profile against the new build before running.
 
 ```powershell
 adb devices
@@ -39,10 +44,10 @@ adb -s <serial> shell "cat /proc/sys/kernel/random/boot_id; uname -r; getprop ro
 ```
 
 Replace `<serial>` with the serial shown by `adb devices`. Expected kernel:
-`6.18.21-android17-5-o-g4db87b1471c8-4k`; build `CPH2695_17.0.0.100(EX01)`
-before the pending OTA, or `CPH2695_17.0.0.101(EX01)` after it.
-On this fresh boot `su` will fail / be missing and ReSukiSU will not be active
-yet — that is normal.
+`6.18.21-android17-5-o-g4db87b1471c8-4k`; the current tested build is
+`CPH2695_17.0.0.101(EX01)` (the earlier `17.0.0.100(EX01)` also worked with the
+same profile before the 2026-12-25 OTA). On this fresh boot `su` will fail / be
+missing and ReSukiSU will not be active yet — that is normal.
 
 ## 1. Start Shizuku again
 
@@ -105,7 +110,7 @@ On the phone:
 1. Screen awake and unlocked, phone on USB power.
 2. Tap **Run** **once**.
 3. Keep Sesame in the foreground and don't touch the phone until it finishes
-   (~12.5 seconds on the successful run).
+   (~12.5 s on `17.0.0.100`; ~15.6 s on `17.0.0.101`).
 4. Wait for:
    - bottom bar **Root active**;
    - log lines `timer verdict=0`, `result: timer route completed`,

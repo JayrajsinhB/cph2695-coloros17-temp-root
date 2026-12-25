@@ -4,21 +4,21 @@ Working notes, verified commands and evidence for temporary root on the
 **OPPO A5 Pro 5G (`CPH2695` / product `OP5EBBL1`)** running **ColorOS 17
 (Android 17)**.
 
-> **Status (rechecked 2026-12-25): temporary root ACTIVE on `CPH2695_17.0.0.100(EX01)`.**
-> Obtained on the first attempt with **Sesame r13-rc3** using the
-> **InfinityCore Timer** route over **Shizuku**, handing off to **ReSukiSU
-> v4.2.0-rc3** (KernelSU LKM, "Jailbreak mode"). Root is memory-only and is
-> lost on every reboot; the bootloader stays locked. One timer attempt is
-> allowed per boot. The offered `CPH2695_17.0.0.101(EX01)` OTA has **not** been
-> installed.
-
-> **Pending `17.0.0.101` OTA (checked 2026-12-25):** the tracked profile was
-> regenerated from that full OTA's Dec 4 `17.0.0.101` kernel with Sesame
-> r13-rc5 and is **byte-for-byte identical** (same SHA-256) and validates as
-> timer-only, even though the raw kernel image changed. See
-> [`docs/06-profile-generation.md`](docs/06-profile-generation.md) and
-> [`evidence/ota-101-profile-check-2026-12-25.txt`](evidence/ota-101-profile-check-2026-12-25.txt).
-> The OTA was not installed and no run was made on it.
+> **Status (2026-12-25): temporary root ACTIVE on `CPH2695_17.0.0.101(EX01)` after installing the OTA.**
+> The phone updated to `CPH2695_17.0.0.101(EX01)` (Dec 4 kernel) on
+> 2026-12-25. On the fresh boot, temporary root was re-obtained on the **first
+> attempt** with **Sesame r13-rc3** using the **InfinityCore Timer** route over
+> **Shizuku**, handing off to **ReSukiSU v4.2.0-rc3** (KernelSU LKM, "Jailbreak
+> mode"). Root is memory-only and is lost on every reboot; the bootloader stays
+> locked. One timer attempt is allowed per boot.
+>
+> **Verified on both builds:** the tracked profile is valid for both
+> `17.0.0.100` and `17.0.0.101`. Before the OTA was installed, rc5 regenerated
+> it byte-for-byte from the Dec 4 `17.0.0.101` kernel and it validated as
+> timer-only; after installing the OTA, one timer run on `17.0.0.101` succeeded
+> (`timer verdict=0`, `handoff=ok`, `exit code=0`) and `su` returned UID 0.
+> Details: [`docs/05-verification-evidence.md`](docs/05-verification-evidence.md)
+> and [`docs/06-profile-generation.md`](docs/06-profile-generation.md).
 
 This repository is an unofficial record of one device + one build family.
 Kernel profile offsets are **kernel-build-specific** — do not reuse them on
@@ -36,15 +36,23 @@ another build or kernel.
 | Field | Value |
 |---|---|
 | Device | OPPO A5 Pro 5G (`CPH2695IN`, product `OP5EBBL1`, MediaTek MT6835) |
-| OS | ColorOS 17 / Android 17, build `CPH2695_17.0.0.100(EX01)`, SDK 37 |
-| Kernel | `6.18.21-android17-5-o-g4db87b1471c8-4k` |
-| Fingerprint | `OPPO/CPH2695IN/OP5EBBL1:17/CP2A.260605.016/V.R4T2.16b1425_1004428_ffefaa:user/release-keys` |
+| OS | ColorOS 17 / Android 17, build `CPH2695_17.0.0.101(EX01)` after the 2026-12-25 OTA (`CPH2695_17.0.0.100(EX01)` before), SDK 37 |
+| Kernel | `6.18.21-android17-5-o-g4db87b1471c8-4k` (Dec 4 kernel banner on `17.0.0.101`, Oct 29 on `17.0.0.100`) |
+| Security patch | `2026-12-01` on `17.0.0.101` (`2026-10-01` on `17.0.0.100`) |
+| Fingerprint (`17.0.0.101`) | `OPPO/CPH2695IN/OP5EBBL1:17/CP2A.260605.016/V.R4T2.48bb2b4-2156a8b-215691c:user/release-keys` |
 | Root manager | ReSukiSU `v4.2.0-rc3` (`com.resukisu.resukisu`), driver `v4.2.0-rc3-239e1e88@ReSukiSU (35171/4)`, LKM |
 | Shizuku | `13.6.0.r1086.2650830c` (`moe.shizuku.privileged.api`), running as shell UID 2000 |
 | Exploit app | Sesame `r13-rc3` (`com.sesame.app`, versionName 1.2, versionCode 1158) |
 | SELinux | Enforcing (`u:r:ksu:s0` for `su`) |
 | Bootloader | Locked (`ro.boot.flash.locked=1`, verified boot `green`) |
-| Timer run result | `timer verdict=0`, `result: timer route completed`, `exit code=0` |
+| Timer run result | First attempt on each boot: `17.0.0.100` on 2026-12-23 and `17.0.0.101` on 2026-12-25; `timer verdict=0`, `result: timer route completed`, `exit code=0` |
+
+Temporary root was first obtained on `CPH2695_17.0.0.100(EX01)` on 2026-12-23
+using the tracked profile. On 2026-12-25 the phone installed the
+`CPH2695_17.0.0.101(EX01)` OTA; after the reboot, the same apps and profile
+succeeded again on a fresh boot with one timer run. See
+[`docs/05-verification-evidence.md`](docs/05-verification-evidence.md) and
+[`docs/01-timeline.md`](docs/01-timeline.md).
 
 ---
 
@@ -82,12 +90,12 @@ any retry**. Never start a second timer attempt on the same boot.
 | [`docs/02-shizuku-coloros17.md`](docs/02-shizuku-coloros17.md) | ColorOS 17 Shizuku fix ("Disable system optimization"), v13.6.0 start command, Sesame permission |
 | [`docs/03-temp-root-run.md`](docs/03-temp-root-run.md) | Full step-by-step root procedure that was actually performed, with commands and UI steps |
 | [`docs/04-re-rooting.md`](docs/04-re-rooting.md) | Runbook for re-rooting after a reboot |
-| [`docs/05-verification-evidence.md`](docs/05-verification-evidence.md) | Captured outputs, Sesame log excerpt, ReSukiSU state, current-state check |
+| [`docs/05-verification-evidence.md`](docs/05-verification-evidence.md) | Captured outputs and run logs for `17.0.0.100` (2026-12-23) and `17.0.0.101` (2026-12-25), Sesame log excerpts, ReSukiSU state, current-state checks |
 | [`docs/06-profile-generation.md`](docs/06-profile-generation.md) | About the imported profile and how to regenerate one (OTA link / local image) |
 | [`docs/07-apps-and-root-managers.md`](docs/07-apps-and-root-managers.md) | Sesame vs alternative apps, root-manager landscape, what to keep/remove |
 | [`docs/08-troubleshooting.md`](docs/08-troubleshooting.md) | Failure modes and fixes |
-| [`evidence/`](evidence/README.md) | Raw run log, run metadata and captured current-state output |
-| [`READY-CHECKLIST.md`](READY-CHECKLIST.md) | Original preparation record + quick reference (updated after the run) |
+| [`evidence/`](evidence/README.md) | Raw run logs, run metadata and current-state captures from 2026-12-23 and 2026-12-25 |
+| [`READY-CHECKLIST.md`](READY-CHECKLIST.md) | Status record + quick reference (updated after both runs) |
 
 ---
 
@@ -118,7 +126,7 @@ APK files are kept in the local folder but excluded from git by `.gitignore`
 |---|---|---|---|
 | `sesame/Sesame-r13-rc3-arm64-debug.apk` | **Used build.** Sesame r13-rc3 (arm64 debug) | 24,604,399 B | `7abcb04ee03d19f63c214b9ffe7025dcd3fbce4f95b0e46c46f2e85deaf58d1a` |
 | `sesame/Sesame-r13-rc4-arm64-debug.apk` | Newer fallback (not used) | 24,755,697 B | `b0149b5acab9d121ec48c935c6cd3f7030887c2a80613b111d60d7d9339578d1` |
-| `sesame/cph2695-17.0.0.101-timer-5248-sb16.conf` | Imported CPH2695 timer profile; used on `17.0.0.100`, and regenerated byte-identically from the Dec 4 `17.0.0.101` full OTA (2026-12-25) | 2,629 B | `11212a60b1f3b96ea4c93b35ad63970a50570793ec42b70da6382ea90d9e878f` |
+| `sesame/cph2695-17.0.0.101-timer-5248-sb16.conf` | Imported CPH2695 timer profile; used on `17.0.0.100` and `17.0.0.101`, regenerated byte-identically from the Dec 4 `17.0.0.101` full OTA kernel (2026-12-25) | 2,629 B | `11212a60b1f3b96ea4c93b35ad63970a50570793ec42b70da6382ea90d9e878f` |
 | `sesame/cph2695-17.0.0.101-timer-5248-sb16.conf.zip` | Original ZIP attachment from issue #21 | 1,206 B | `63b614e92630453536cdd6c544d0a63dd63d58ddeeba7d505a2b3d3f03f9c4f9` |
 | `shizuku/shizuku-v13.6.0.r1086.2650830c-release.apk` | Official Shizuku v13.6.0 | 2,571,773 B | `6e273ab0e991c4e79bc8b1bbb9b9dd739ccac1a8712a541a214078886b7b790f` |
 | `resukisu/ReSukiSU_v4.2.0-rc3_35171-arm64-v8a-release.apk` | Exact installed ReSukiSU manager APK (offline backup) | 9,379,362 B | `25657bc449439687608fffa04b4b586de90fc405e3dc6217bd997fc71ba0a0a1` |
@@ -154,6 +162,37 @@ Get-FileHash -Algorithm SHA256 -LiteralPath <path>
 
 ---
 
+## What was done for the `17.0.0.101` OTA (2026-12-25)
+
+- While the phone was rooted on `17.0.0.100`, it offered
+  `CPH2695_17.0.0.101(EX01)`. Before installing, the full OTA's Dec 4
+  `boot.img`, `vendor_boot.img` and `dtbo.img` were inspected offline; Sesame
+  r13-rc5 regenerated the profile **byte-for-byte identically** and its
+  validator accepted it as timer-only. No OTA URL or image was stored in the
+  repo; sanitized check:
+  [`evidence/ota-101-profile-check-2026-12-25.txt`](evidence/ota-101-profile-check-2026-12-25.txt).
+- The user installed the OTA. The phone rebooted to
+  `CPH2695_17.0.0.101(EX01)` with security patch `2026-12-01`, the same
+  `uname -r` release string, and the Dec 4 kernel banner. Bootloader stayed
+  locked (`1`, verified boot `green`); temporary root on the old boot was lost
+  as expected.
+- On the fresh boot, Shizuku was started again over USB (`libshizuku.so`).
+  Sesame still had the imported profile and **Run via Shizuku** enabled; it
+  showed **Supported / Profile ready / External · timer (via Shizuku)** and
+  **Shizuku ready**. **One** Run was tapped on the fresh boot.
+- The run completed with `timer verdict=0`, `[+] KernelSU module loaded`,
+  `HANDOFF-SUMMARY handoff=ok target=ksu idx=1`, `exit code=0` and **Root
+  active** (~15.6 s). PC verification on the same boot ID
+  (`058a428f-3eb3-48da-8e5c-973b37b51637`) gave
+  `uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0`, SELinux
+  `Enforcing`, and `su -v` → `4.2.0-rc3:KernelSU`. ReSukiSU showed **Working ·
+  LKM · Jailbreak mode**; bootloader remained locked (`1`/`green`).
+- No bootloader change, no factory reset, no data wipe, no new apps. Evidence:
+  [`evidence/sesame-run-20261225-202246.log`](evidence/sesame-run-20261225-202246.log),
+  [`evidence/current-state-2026-12-25.txt`](evidence/current-state-2026-12-25.txt).
+
+---
+
 ## Safety notes
 
 - **Temporary root only.** Root and any late-loaded kernel module disappear on reboot; boot image is untouched.
@@ -163,7 +202,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath <path>
   the current profile is rejected or unusable; obtain/generate a new profile.
   Even if `uname -r` stays the same, do not assume a rebuilt kernel is identical
   — check the tracked profile against the new OTA's images as done above for
-  `17.0.0.101`.
+  `17.0.0.101`, then confirm with the first run on the fresh boot.
 - Avoid random APKs/profiles from Telegram. Chillet's Laboratory and Temporary Root were removed; they are not needed for this route.
 - Raw evidence is in [`evidence/`](evidence/README.md); never publish your device serial, account identifiers, or unrelated personal files when sharing this folder.
 

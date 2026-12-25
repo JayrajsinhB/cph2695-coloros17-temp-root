@@ -1,9 +1,20 @@
 # The successful temporary-root run — step by step
 
-This is the exact procedure that produced temporary root on 2026-12-23. The run
-succeeded on the **first timer attempt** of the boot, with no reboot and no
-error. Commands below use `<serial>` for the device serial (`adb devices` shows
-it); the device is an OPPO A5 Pro 5G `CPH2695` / `CPH2695IN`.
+This is the exact procedure that produced temporary root on 2026-12-23, and
+was repeated successfully after the 2026-12-25 OTA to
+`CPH2695_17.0.0.101(EX01)`. Both runs succeeded on the **first timer attempt**
+of their boot, with no reboot and no error. Commands below use `<serial>` for
+the device serial (`adb devices` shows it); the device is an OPPO A5 Pro 5G
+`CPH2695` / `CPH2695IN`.
+
+> **Repeated on 2026-12-25 (build `17.0.0.101`):** the update rebooted the
+> phone; installed apps, the imported profile and "Run via Shizuku" persisted.
+> On the fresh boot, Shizuku was started again and **one** Sesame Run was made.
+> It succeeded on the first attempt (`timer verdict=0`, `exit code=0`, ~15.6 s)
+> with build `CPH2695_17.0.0.101(EX01)`, Dec 4 kernel, security patch
+> `2026-12-01`. Details and evidence:
+> [`05-verification-evidence.md`](05-verification-evidence.md) section 7 and
+> [`evidence/current-state-2026-12-25.txt`](../evidence/current-state-2026-12-25.txt).
 
 > **Safety rule:** the timer route allows **one attempt per boot**. If a run
 > fails, reboots the phone, or the phone powers off, stop and reboot before any
@@ -119,7 +130,8 @@ SHA-256 `11212a60…d9e878f`.
 2. On the Sesame home screen (showing **Supported / Profile ready / External ·
    timer (via Shizuku)**), tap **Run**.
 3. Keep Sesame in the foreground and do **not** touch the phone while the run
-   log fills in. The successful run took about **12.5 seconds**.
+   log fills in. The successful run took about **12.5 seconds** on `17.0.0.100`
+   (and about **15.6 seconds** on `17.0.0.101`).
 4. Wait for the bottom bar **Root active** and the final log lines
    `timer verdict=0` / `result: timer route completed` / `exit code=0`.
 
@@ -181,7 +193,8 @@ Also opened ReSukiSU (`com.resukisu.resukisu/.ui.MainActivity`):
 
 - **Do not tap Run again on this boot.** Sesame records
   `timer_attempt_boot_id=754ede6e-8229-485a-8046-a42f19f6acd4`; one attempt is
-  consumed.
+  consumed. (The 2026-12-25 `17.0.0.101` run consumed the single attempt for
+  boot ID `058a428f-3eb3-48da-8e5c-973b37b51637`.)
 - Leave the parked `timer` helper (PID 8912 during this run) alone until reboot.
 - Use root normally (for example, grant apps in ReSukiSU, use `su` in a shell,
   or temporarily mount/install modules if you choose). Root and the late-loaded
@@ -195,4 +208,9 @@ Also opened ReSukiSU (`com.resukisu.resukisu/.ui.MainActivity`):
   [`evidence/sesame-run-20261223-203415.meta`](../evidence/sesame-run-20261223-203415.meta)
 - Captured post-run state:
   [`evidence/current-state-2026-12-23.txt`](../evidence/current-state-2026-12-23.txt)
+  and, for the post-OTA `17.0.0.101` run,
+  [`evidence/sesame-run-20261225-202246.log`](../evidence/sesame-run-20261225-202246.log)
+  with
+  [`evidence/current-state-2026-12-25.txt`](../evidence/current-state-2026-12-25.txt)
 - Curated excerpts: [`05-verification-evidence.md`](05-verification-evidence.md)
+  (sections 1–6 for `17.0.0.100`; section 7 for `17.0.0.101`)

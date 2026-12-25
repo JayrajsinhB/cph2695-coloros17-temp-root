@@ -6,7 +6,8 @@ The boot image and bootloader are untouched. To get root again, repeat the same
 on-device timer run on the fresh boot.
 
 > **One timer attempt per boot.** Running on a fresh boot worked on the first
-> attempt on 2026-12-23. Never run the timer a second time on the same boot.
+> attempt on 2026-12-23 (`17.0.0.100`) and again on 2026-12-25 after the
+> `17.0.0.101` OTA. Never run the timer a second time on the same boot.
 
 ## Checklist before starting
 
@@ -39,8 +40,9 @@ adb -s <serial> shell "su -c id"
 
 Expected on a fresh boot:
 
-- A **different** boot ID from the run on 2026-12-23
-  (`754ede6e-8229-485a-8046-a42f19f6acd4`).
+- A **different** boot ID from the captured runs on 2026-12-23
+  (`754ede6e-8229-485a-8046-a42f19f6acd4`) and 2026-12-25
+  (`058a428f-3eb3-48da-8e5c-973b37b51637`).
 - `uname -r` still returns
   `6.18.21-android17-5-o-g4db87b1471c8-4k`.
 - `su` fails / is not found — expected; root is gone until the timer runs.
@@ -62,7 +64,7 @@ leading `package:` and trailing `/base.apk` with `/lib/arm64/libshizuku.so`, and
 run it. Or simply read the exact current command from **Shizuku app → "Start by
 connecting to a computer" → "View command"**.
 
-For the 2026-12-23 install the command was:
+For the 2026-12-23 install (still the same path on 2026-12-25) the command was:
 
 ```powershell
 adb -s <serial> shell /data/app/~~3LdSONQqgXv7CcARFHzWvA==/moe.shizuku.privileged.api-1Hwf3jX-aowV0HukiUZ3tg==/lib/arm64/libshizuku.so
@@ -103,7 +105,7 @@ adb -s <serial> shell "ps -A | grep shizuku_server"
 1. Make sure the screen is awake and unlocked and the phone is on USB power.
 2. Tap **Run** once.
 3. Keep Sesame in the foreground and do not touch the phone until it finishes
-   (the successful run took ~12.5 seconds).
+   (the successful runs took ~12.5 s on `17.0.0.100` and ~15.6 s on `17.0.0.101`).
 4. Wait for:
    - bottom bar **Root active**;
    - log lines `timer verdict=0`, `result: timer route completed`, `exit
